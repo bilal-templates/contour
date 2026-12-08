@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Edit the title and description for search engines -->
+  <title>Contour — Luxury Car Showroom Template</title>
+  <meta name="description" content="A short description of your showroom.">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta property="og:title" content="Contour — Luxury Car Showroom Template">
+  <meta property="og:description" content="A short description of your showroom.">
+  <meta property="og:image" content="images/car-1.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- All content (cars, prices, texts, colours) lives in js/config.js -->
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__half loader__half--top"></div>
+    <div class="loader__half loader__half--bottom"></div>
+    <div class="loader__center"><div>
+      <svg class="car-line" id="loader-car" viewBox="0 0 1000 300"></svg>
+      <div class="loader__row"><span id="loader-text"></span><span class="loader__count" id="loader-count">0</span></div>
+    </div></div>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" id="logo"></a>
+    <nav class="site-nav" id="nav" aria-label="Main"></nav>
+  </header>
+  <nav class="rail" id="rail" aria-label="Cars"></nav>
+
+  <main>
+    <!-- Hero: the car outline draws itself as you scroll -->
+    <section class="hero" id="top">
+      <div class="hero__sticky">
+        <div class="hero__eyebrow" id="hero-eyebrow"></div>
+        <h1 class="hero__title" id="hero-title"></h1>
+        <svg class="hero__car car-line" id="hero-car" viewBox="0 0 1000 300" aria-hidden="true"></svg>
+        <div class="hero__quote" id="hero-quote"></div>
+        <div class="scroll-hint" id="scroll-hint"></div>
+      </div>
+    </section>
+
+    <!-- Vehicle bays + detail room (generated from config.vehicles and config.details) -->
+    <div id="bays"></div>
+
+    <!-- Collection -->
+    <section class="block" id="collection">
+      <div class="block__kicker reveal" id="collection-kicker"></div>
+      <h2 class="block__title reveal" id="collection-title"></h2>
+      <p class="block__intro reveal" id="collection-intro"></p>
+      <div class="filters reveal" id="filters" role="group" aria-label="Filter"></div>
+      <div class="grid" id="grid"></div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- Compare -->
+    <section class="block block--paper" id="compare">
+      <div class="block__kicker reveal" id="compare-kicker"></div>
+      <h2 class="block__title reveal" id="compare-title"></h2>
+      <p class="block__intro reveal" id="compare-intro"></p>
+      <div class="pick reveal">
+        <div class="pick__side"><span id="compare-left"></span><div data-side="0"></div></div>
+        <div class="pick__side"><span id="compare-right"></span><div data-side="1"></div></div>
+      </div>
+      <div class="table reveal" id="table"></div>
+      <p class="footnote" id="compare-note"></p>
+    </section>
+
+    <!-- Floor plan -->
+    <section class="block" id="floorplan">
+      <div class="block__kicker reveal" id="plan-kicker"></div>
+      <h2 class="block__title reveal" id="plan-title"></h2>
+      <p class="block__intro reveal" id="plan-intro"></p>
+      <div class="plan reveal" id="plan"></div>
+      <div class="plan-notes reveal" id="plan-notes"></div>
+    </section>
+
+    <!-- Visit / book a viewing -->
+    <section class="block block--dark" id="visit">
+      <div class="visit__grid">
+        <div>
+          <div class="block__kicker reveal" id="visit-kicker"></div>
+          <h2 class="block__title reveal" id="visit-title"></h2>
+          <p class="block__intro reveal" id="visit-intro"></p>
+          <div class="info" id="info"></div>
+          <div class="selected" id="selected" aria-live="polite"></div>
+          <div class="reveal"><a class="btn" id="visit-btn" target="_blank" rel="noopener"></a></div>
+        </div>
+        <div class="visit__photo reveal" id="visit-photo"></div>
+      </div>
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span id="footer-left"></span><span id="footer-right"></span></footer>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
